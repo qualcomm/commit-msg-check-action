@@ -7,6 +7,19 @@ This GitHub Action enforces consistent commit message formatting for Qualcomm pr
 - Strict Line Length Check Flag: When false, allows exceeding the character limit if the last word is a single token.
 - Allow Empty Body Flag: Optional (default: false). When true, allows commit messages with only a subject line (and optional trailers such as `Signed-off-by:`), omitting a body. When false, the commit body requirement remains active.
 
+# Why a custom action?
+
+Before building this action, we evaluated established commit linters such as [commitlint](https://commitlint.js.org/) and [gitlint](https://jorisroovers.com/gitlint/). Both are mature tools. We still chose a dedicated implementation, for these reasons:
+
+- **Verified actions only:** We prefer to use only GitHub-verified actions in our workflows. We did not find a GitHub-verified action for gitlint, which was the main reason for writing our own checker.
+- **No extra toolchain in consuming repositories:** Repositories that use this action do not need to add a Node.js/npm or Python dependency setup of their own.
+- **No per-repository setup:** You configure the action through its workflow inputs. Repositories do not need extra config files or dependency lockfiles.
+- **Qualcomm-specific rules:** We can enforce Qualcomm commit message requirements, and add new ones, without fitting them into another tool's rule model.
+- **Clear, actionable errors:** Because we own the validation logic, we control the error messages and can add more detailed guidance over time.
+- **Room to grow:** We expect to add organization-specific rules and workflows that may not map cleanly onto existing linting frameworks.
+
+**Trade-off:** Established tools have a large community and years of edge-case fixes behind them. Here, we maintain the checker ourselves. We will keep reviewing whether a custom checker is still justified as the project evolves. If you hit a case the checker handles badly, please [report an issue](../../issues).
+
 # Usage
 Create a new GitHub Actions workflow in your project, e.g. at .github/workflows/commit-check.yml
 
